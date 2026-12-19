@@ -1,16 +1,42 @@
-# React + Vite
+# CropCare AI Mobile (React Native + Expo)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React Native (TypeScript `.tsx`) mobile application for **CropCare AI** — providing crop disease detection, voice transcription, offline prediction queuing, nearby expert GPS matching, emergency crop alerts, and farmer–expert chat.
 
-Currently, two official plugins are available:
+## Folder Structure
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```text
+Frontend/
+├── App.tsx                     # Root application entry with SafeAreaProvider & AppStateProvider
+├── index.tsx                   # Expo root component registration
+├── app.json                    # Expo native config, icons, splash & mobile permissions
+├── tsconfig.json               # Strict TypeScript config extending expo/tsconfig.base
+├── expo-env.d.ts               # Expo TypeScript declarations
+├── .env.example                # Optional backend URL override template
+├── assets/                     # App icon, adaptive icons & splash screen assets
+└── src/
+    ├── components/             # Reusable React Native UI components
+    ├── constants/              # App constants (storage keys, timeouts, crop specialties)
+    ├── context/                # React Context provider for persisted auth/role/language
+    ├── hooks/                  # Custom hooks (GPS assignment, offline sync, emergency, voice)
+    ├── navigation/             # Native Stack + Bottom Tab navigators (FarmerTabs & ExpertTabs)
+    ├── screens/                # Mobile screens (Splash, Language, Role, Login, Chat, ExpertChat, Report)
+    ├── services/               # Axios API clients with automatic LAN IP detection
+    ├── theme/                  # Design tokens (colors, gradients, shadows, radii)
+    ├── types/                  # Shared TypeScript interfaces & navigation param lists
+    └── utils/                  # AsyncStorage persistence, i18n translations & image picker
+```
 
-## React Compiler
+## Running the App on Your Phone
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Start the FastAPI backend in `Backend/` bound to `0.0.0.0`:
+   ```powershell
+   uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+   ```
+2. Install dependencies & start Expo in `Frontend/`:
+   ```powershell
+   npm install
+   npm run typecheck
+   npx expo start
+   ```
+3. Scan the QR code using **Expo Go** (Android) or **Camera** (iOS) on the same Wi-Fi network.
+   - If your device cannot reach your PC over LAN, run `npx expo start --tunnel` or tap **API: ... (Tap to change)** on the Login screen to enter your backend URL.

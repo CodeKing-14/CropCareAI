@@ -1,0 +1,66 @@
+{
+  "expo": {
+    "name": "CropCare AI",
+    "slug": "cropcare-ai",
+    "scheme": "cropcareai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#f3faf4"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.cropcareai.mobile",
+      "infoPlist": {
+        "NSCameraUsageDescription": "CropCare AI uses your camera to take photos of crop leaves for disease prediction.",
+        "NSPhotoLibraryUsageDescription": "CropCare AI accesses your photo library to upload plant images for disease detection.",
+        "NSMicrophoneUsageDescription": "CropCare AI uses the microphone to record voice questions and reports.",
+        "NSLocationWhenInUseUsageDescription": "CropCare AI uses your location to automatically match you with the nearest agricultural expert."
+      }
+    },
+    "android": {
+      "package": "com.cropcareai.mobile",
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "RECORD_AUDIO",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow CropCare AI to access your photos to diagnose crop diseases.",
+          "cameraPermission": "Allow CropCare AI to use your camera to capture plant leaf photos."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow CropCare AI to access your location to find the nearest available agricultural expert."
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Allow CropCare AI to use your microphone to record voice reports."
+        }
+      ]
+    ]
+  }
+}
